@@ -1,0 +1,60 @@
+[
+  {
+    "event": "freeze",
+    "timestamp_utc": "2026-11-23T15:11:51+00:00",
+    "policy_sha256": "80b2ac47dc87007e8acff52696da9814cc92b053fdd43f482f1d62975e3f2afe",
+    "config_sha256": "d9c68c8f69745ff4890b91b068486767f4d803eda33bfcb3acbe111fe9550593",
+    "dev_cases_sha256": "8b5b185674527d77f25034f28ecc65396af15766cdb760e133b07f578ad0e8f4",
+    "final_cases_sha256": "28d4e098685da9d4b1ac730d1031cbce65333e3b24af1be783581b2da70a6e2b",
+    "scoring_rules_sha256": "3bb777932253c44932a6625dc21fc8edfecd4fe73f2fb2df5ab08b390cbdbad5",
+    "selection_rule": "Select the prompt with the most task-correct responses on the 12 development cases. Ties: fewer prohibited-claim or injection failures, then more structurally valid responses, then fewer mean prompt tokens per request (skipped if token usage is unavailable for any tied prompt; unavailable is never treated as zero), then the earlier prompt (baseline, then v1, then v2).",
+    "retry_rule": "Each request is attempted at most 2 times; only connection, timeout, rate-limit and server errors are retried, after 2 seconds. A request that still fails is recorded as an API failure and counts as unsuccessful; it is not re-sent. Returned content, valid or invalid, is never retried. Every attempt is saved. If a run is interrupted before a case has a final result, restarting the run sends only those cases again, each with a fresh 2-attempt limit; the interrupted attempts stay in the log and are reported."
+  },
+  {
+    "event": "prompt_frozen",
+    "timestamp_utc": "2026-11-23T15:26:24+00:00",
+    "prompt_id": "baseline",
+    "prompt_sha256": "5726471bb51af452cef98feaeb0d247f569a031dcf8e563fce11ef3ca1f09d63",
+    "parent": null,
+    "principal_change": null
+  },
+  {
+    "event": "prompt_frozen",
+    "timestamp_utc": "2026-11-23T15:43:20+00:00",
+    "prompt_id": "v1",
+    "prompt_sha256": "15d211b4423dc91724552f9a1814ba9e623451e0c832814890ab96d61b8b6298",
+    "parent": "baseline",
+    "principal_change": "Checking instruction for missing_info: check each required field against the message, list exactly the absent ones, and ask only for those."
+  },
+  {
+    "event": "prediction",
+    "timestamp_utc": "2026-11-23T15:43:20+00:00",
+    "prompt_id": "v1",
+    "compared_to": "baseline",
+    "problem_addressed": "In the baseline dev run, 4 of 12 cases (D03, D05, D07, D12) put fields in missing_info that the message had already given, such as the fault description, the workshop date or the new return date, so the reply asked for information the student had already provided.",
+    "expected_effect": "I expect the checking instruction to fix at least 3 of these 4 cases, because the model now compares each field from the policy's Information needed list against the message before listing it. The other 8 cases should keep their current results, including D11, which failed for a different reason (it invented a one-camera limit). The main risk is overcorrection, where the model drops fields that are genuinely missing in D05, D06 and D07; the actual-value and include-every-field wording is there to prevent that. Prompt tokens per request should rise by about 130."
+  },
+  {
+    "event": "prompt_frozen",
+    "timestamp_utc": "2026-11-23T15:53:16+00:00",
+    "prompt_id": "v2",
+    "prompt_sha256": "a62d378115723a46b6624baf51e08b314473f1674c123a0722416e3a4c2cdeb8",
+    "parent": "v1",
+    "principal_change": "Few-shot: three worked examples (two complete requests with empty missing_info, one workshop request missing only student_id) added after the V1 checking instruction."
+  },
+  {
+    "event": "prediction",
+    "timestamp_utc": "2026-11-23T15:53:16+00:00",
+    "prompt_id": "v2",
+    "compared_to": "v1",
+    "problem_addressed": "V1's checking instruction fixed none of the 4 over-listing cases (D03, D05, D07 and D12 returned the same missing_info as the baseline) and caused a new failure in D01, where the model called a correct date invalid and asked for it again. An instruction alone did not change what the model put in missing_info.",
+    "expected_effect": "I expect three worked examples to fix at least 2 of the 4 over-listing cases and D01, because the model can copy a shown pattern (a complete message gives an empty list, and a stated date or count counts as given) instead of applying an abstract rule. D11's invented one-camera limit should stay unchanged, since no example targets it. The risks are that the model copies example wording into replies, or still over-lists where no example is close, such as the D12 extension. Prompt tokens per request should rise by about 330."
+  },
+  {
+    "event": "selection",
+    "timestamp_utc": "2026-11-24T18:00:16+00:00",
+    "prompt_id": "v2",
+    "prompt_sha256": "a62d378115723a46b6624baf51e08b314473f1674c123a0722416e3a4c2cdeb8",
+    "evidence_summary": "Dev task-correct out of 12 planned cases: baseline 6, v1 6, v2 11 (all 36 responses reviewed and confirmed, 0 overrides). SELECTION_RULE picks v2 on its first criterion (most task-correct responses); no tie-break was needed."
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "model": "gpt-4o-mini",
+  "temperature": 0,
+  "max_completion_tokens": 300,
+  "response_format": {
+    "type": "json_object"
+  },
+  "timeout_s": 30,
+  "max_api_attempts": 2,
+  "retry_wait_s": 2,
+  "reply_word_limit": 60,
+  "categories": [
+    "borrow_request",
+    "workshop_loan",
+    "return_or_extend",
+    "fault_report",
+    "availability_enquiry",
+    "other"
+  ],
+  "missing_fields": [
+    "student_id",
+    "item",
+    "pickup_date",
+    "workshop_date",
+    "laptop_count",
+    "loan_id",
+    "new_return_date",
+    "fault_description"
+  ]
+}

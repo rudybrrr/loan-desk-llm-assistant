@@ -1,0 +1,8 @@
+# Tested with Python 3.15.2
+httpx==0.28.1
+ipykernel==7.4.0
+ipython==9.19.1
+nbconvert==7.17.2
+openai==3.57.0
+pandas==3.1.1
+python-dotenv==1.2.4

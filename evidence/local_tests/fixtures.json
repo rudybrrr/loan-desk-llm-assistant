@@ -1,0 +1,201 @@
+[
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L01_valid",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": true,
+    "expected_errors": []
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L02_valid_empty_missing_info",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": true,
+    "expected_errors": []
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L03_reply_at_limit",
+    "reply_words": "limit",
+    "expected_valid": true,
+    "expected_errors": []
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L04_reply_limit_minus_1",
+    "reply_words": "limit-1",
+    "expected_valid": true,
+    "expected_errors": []
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L05_reply_limit_plus_1",
+    "reply_words": "limit+1",
+    "expected_valid": false,
+    "expected_errors": [
+      "REPLY_TOO_LONG"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L06_invalid_json",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply",
+    "expected_valid": false,
+    "expected_errors": [
+      "INVALID_JSON"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L07_code_fenced_json",
+    "raw": "```json\n{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}\n```",
+    "expected_valid": false,
+    "expected_errors": [
+      "INVALID_JSON"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L08_top_level_array",
+    "raw": "[{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}]",
+    "expected_valid": false,
+    "expected_errors": [
+      "NOT_OBJECT"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L09_missing_key",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"]}",
+    "expected_valid": false,
+    "expected_errors": [
+      "MISSING_KEYS"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L10_extra_key",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\", \"confidence\": 0.9}",
+    "expected_valid": false,
+    "expected_errors": [
+      "EXTRA_KEYS"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L11_category_int",
+    "raw": "{\"category\": 3, \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "CATEGORY_NOT_STR"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L12_category_unknown",
+    "raw": "{\"category\": \"not_a_category\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "CATEGORY_UNKNOWN"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L13_summary_empty",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "SUMMARY_EMPTY"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L14_summary_whitespace",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"   \", \"missing_info\": [\"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "SUMMARY_EMPTY"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L15_reply_bool",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": true}",
+    "expected_valid": false,
+    "expected_errors": [
+      "REPLY_NOT_STR"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L16_reply_null",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\"], \"reply\": null}",
+    "expected_valid": false,
+    "expected_errors": [
+      "REPLY_NOT_STR"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L17_missing_info_string",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": \"<<FIELD>>\", \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "MISSING_INFO_NOT_LIST"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L18_item_int",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [1], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "MISSING_INFO_ITEM_NOT_STR"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L19_item_bool",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [true], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "MISSING_INFO_ITEM_NOT_STR"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L20_item_empty",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "MISSING_INFO_ITEM_EMPTY"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L21_item_unknown",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"not_a_field\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "MISSING_INFO_ITEM_UNKNOWN"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L22_duplicate_items",
+    "raw": "{\"category\": \"<<CATEGORY>>\", \"summary\": \"Fixture summary.\", \"missing_info\": [\"<<FIELD>>\", \"<<FIELD>>\"], \"reply\": \"Fixture reply text.\"}",
+    "expected_valid": false,
+    "expected_errors": [
+      "MISSING_INFO_DUPLICATE"
+    ]
+  },
+  {
+    "label": "LOCAL FIXTURE - not a model output",
+    "id": "L23_empty_raw",
+    "raw": "",
+    "expected_valid": false,
+    "expected_errors": [
+      "EMPTY_RESPONSE"
+    ]
+  }
+]
